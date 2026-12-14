@@ -1,0 +1,144 @@
+<!doctype html><html lang="th"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>One Day, One Word</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;background:#eef7f4;color:#173653;font:17px/1.5 system-ui;max-width:620px;padding:15px}header,nav,.row{display:flex;align-items:center;justify-content:space-between;gap:6px}header{font-weight:900;font-size:18px}small,label{font-size:14px;color:#49657b}button,input,textarea,select{font:inherit;color:inherit;border:0;background:#fff;padding:11px;border-radius:15px;max-width:100%}button{cursor:pointer;font-weight:700;background:#e9f2fa;margin:3px 1px}button:active{transform:scale(.96)}.go,nav .on{background:#096958;color:white}.go{width:100%;margin-top:14px}.gold{background:#ffdc78}section{background:white;border-radius:26px;padding:18px;text-align:center;box-shadow:0 6px 0 #dbeae6;margin:14px 0}nav button{flex:1;font-size:14px;padding:10px 2px;background:transparent}h1,h2,p{margin:6px 0}h1{font-size:40px;line-height:1.2}progress{width:100%;accent-color:#078368;height:12px}.scene{background:radial-gradient(circle,#fffbd6,#ffecaf);border-radius:19px;font-size:80px;margin:10px 0;line-height:1.6}.tag{background:#dcf6ec;color:#095f51;border-radius:22px;padding:5px 13px;display:inline-block;font-size:14px}.line{background:#f1f6fb;padding:12px;border-radius:18px;margin:10px 0}audio,input,textarea,select{width:100%}input,textarea,select{border:1px solid #b7d5d0;margin:7px 0}footer{text-align:center;font-size:13px;color:#436172}details{text-align:left;margin:16px 0}summary{cursor:pointer}#list button{width:100%;text-align:left;font-size:16px}#cert{border:6px double #bf902b;padding:15px;overflow-wrap:anywhere} @media print{body *{visibility:hidden}#cert,#cert *{visibility:visible}#cert{position:absolute;top:10%;left:5%;width:90%;text-align:center}}
+</style>
+<header><span>🦉 One Day, One Word</span><span id=stars></span></header>
+<nav id=nav></nav><main id=app></main>
+<footer>100 DAYS ENGLISH CHALLENGE<br>Created by Wongduen Khunakon · Sumsaowitthaya School</footer>
+<script>
+const raw=`
+🤝help เฮลพ์ ช่วยเหลือ|Can you help me?|ช่วยฉันหน่อยได้ไหม|Of course!
+😊happy แฮปปี มีความสุข|I'm happy today.|วันนี้ฉันมีความสุข|Me too!
+🧑‍🤝‍🧑friend เฟรนด์ เพื่อน|This is my friend.|นี่คือเพื่อนของฉัน|Nice to meet you!
+🐢slowly สโลว์ลี อย่างช้า ๆ|Please speak slowly.|ช่วยพูดช้า ๆ หน่อย|OK, I'll slow down.
+🐈under อันเดอะ ใต้|The cat is under the table.|แมวอยู่ใต้โต๊ะ|I can see it!
+🍪share แชร์ แบ่งปัน|Let's share these biscuits.|มาแบ่งขนมปังกรอบกันเถอะ|Thanks!
+💗kind ไคนด์ ใจดี|You're very kind.|เธอใจดีมาก|Thank you!
+👫we วี พวกเรา|We play together.|พวกเราเล่นด้วยกัน|Can I join you?
+🌧️because บิคอซ เพราะว่า|I'm wet because it's raining.|ฉันเปียกเพราะฝนตก|Here's a towel.
+🤩Wow! วาว ว้าว|Wow! What a big cake!|ว้าว เค้กก้อนใหญ่จัง|Let's try it!
+👂listen ลิสเซิน ฟัง|Please listen to me.|ช่วยฟังฉันหน่อย|I'm listening.
+👍ready เรดี พร้อม|I'm ready.|ฉันพร้อมแล้ว|Let's start!
+❓question เควสเชิน คำถาม|I have a question.|ฉันมีคำถาม|Go ahead.
+🪥always ออลเวย์ซ เสมอ|I always brush my teeth.|ฉันแปรงฟันเสมอ|So do I.
+📦behind บิไฮนด์ ข้างหลัง|The ball is behind the box.|ลูกบอลอยู่หลังกล่อง|There it is!
+✏️borrow บอโร ยืม|Can I borrow your pencil?|ขอยืมดินสอหน่อยได้ไหม|Here you are.
+🥵thirsty เธิสตี กระหายน้ำ|I'm thirsty.|ฉันหิวน้ำ|Have some water.
+💧water วอเทอะ น้ำ|Can I have some water?|ขอน้ำหน่อยได้ไหม|Here you are.
+😅but บัท แต่|I'm tired but happy.|ฉันเหนื่อยแต่มีความสุข|Let's rest.
+🙋Excuse_me เอ็กซ์คิวซมี ขอโทษเพื่อขออนุญาต|Excuse me. Can I come in?|ขอโทษค่ะ ขอเข้าไปได้ไหม|Yes, come in.
+📖read รีด อ่าน|Let's read a story.|มาอ่านนิทานกันเถอะ|Good idea!
+📚book บุ๊ก หนังสือ|Is this your book?|นี่คือหนังสือของเธอไหม|Yes, it is.
+🖊️write ไรต์ เขียน|Please write your name.|กรุณาเขียนชื่อ|Right here?
+📍here เฮียร์ ที่นี่|Sit here, please.|นั่งตรงนี้ได้เลย|Thank you.
+🎒in อิน ใน|My pen is in my bag.|ปากกาอยู่ในกระเป๋าของฉัน|Can I borrow it?
+🏃run รัน วิ่ง|Can you run fast?|เธอวิ่งเร็วได้ไหม|Yes, I can.
+⚽ball บอล ลูกบอล|Pass me the ball, please.|ส่งบอลให้ฉันหน่อย|Here you go!
+🦘jump จัมพ์ กระโดด|Can you jump high?|เธอกระโดดสูงได้ไหม|Watch me!
+🐆quickly ควิกลี อย่างรวดเร็ว|Come quickly!|รีบมาสิ|I'm coming!
+🏆Hooray! ฮูเรย์ ไชโย|Hooray! We won!|ไชโย เราชนะแล้ว|Well done!
+🍚rice ไรซ์ ข้าว|I like rice.|ฉันชอบข้าว|So do I.
+🍽️hungry ฮังกรี หิว|I'm hungry.|ฉันหิว|Let's eat.
+🥚and แอนด์ และ|I like rice and eggs.|ฉันชอบข้าวกับไข่|Me too!
+🍌eat อีท กิน|Let's eat bananas.|มากินกล้วยกันเถอะ|Yes, please!
+🥛milk มิลค์ นม|Would you like some milk?|รับนมหน่อยไหม|Yes, please.
+🚪open โอเพิน เปิด|Please open the door.|ช่วยเปิดประตูหน่อย|Sure.
+🪟window วินโดว์ หน้าต่าง|Is the window open?|หน้าต่างเปิดอยู่ไหม|Yes, it is.
+🔒close โคลซ ปิด|Can you close it?|ช่วยปิดได้ไหม|Of course.
+🪑on ออน บน|My bag is on the chair.|กระเป๋าของฉันอยู่บนเก้าอี้|I see it.
+🙏Thank_you แธงก์ยู ขอบคุณ|Thank you for your help.|ขอบคุณที่ช่วยฉัน|You're welcome.
+🎨draw ดรอ วาด|Can you draw a cat?|เธอวาดแมวได้ไหม|Yes, I can.
+🖼️picture พิกเชอะ รูปภาพ|Look at my picture.|ดูรูปของฉันสิ|It's lovely!
+🔴red เรด สีแดง|My bike is red.|จักรยานของฉันสีแดง|Mine is blue.
+👧she ชี เธอ|She can paint.|เธอวาดภาพระบายสีได้|She's good!
+🖌️or ออ หรือ|Red or blue?|สีแดงหรือสีฟ้า|Blue, please.
+🧼wash วอช ล้าง|Wash your hands, please.|ล้างมือด้วยนะ|OK!
+🖐️hand แฮนด์ มือ|Raise your hand.|ยกมือขึ้น|Like this?
+✨clean คลีน สะอาด|My hands are clean.|มือของฉันสะอาด|Good job!
+🕒now นาว ตอนนี้|Can we eat now?|เรากินตอนนี้ได้ไหม|Yes, we can.
+🩹Ouch! เอาช์ โอ๊ย|Ouch! My foot hurts.|โอ๊ย ฉันเจ็บเท้า|Are you OK?
+🎤sing ซิง ร้องเพลง|Let's sing together.|มาร้องเพลงด้วยกันเถอะ|Which song?
+🎵song ซอง เพลง|I love this song.|ฉันชอบเพลงนี้มาก|So do I!
+💃dance ดานซ์ เต้น|Can you dance?|เธอเต้นได้ไหม|A little.
+🤫quietly ไควเอ็ตลี อย่างเงียบ ๆ|Please walk quietly.|ช่วยเดินเงียบ ๆ|OK.
+👦he ฮี เขา|He plays the drums.|เขาตีกลอง|That's cool!
+🌳tree ทรี ต้นไม้|Look at that tree.|ดูต้นไม้นั่นสิ|It's so tall!
+🐘big บิก ใหญ่|That's a big elephant.|ช้างตัวนั้นใหญ่จัง|Yes, it is!
+🐜small สมอล เล็ก|This ant is small.|มดตัวนี้เล็ก|It's tiny!
+🌷near เนียร์ ใกล้|Stay near me.|อยู่ใกล้ฉันไว้นะ|OK.
+🔎find ไฟนด์ หาให้พบ|Can you find the bird?|เธอหานกเจอไหม|It's in the tree.
+☀️sun ซัน ดวงอาทิตย์|The sun is out.|แดดออกแล้ว|Let's go out!
+🌡️hot ฮอต ร้อน|It's hot today.|วันนี้อากาศร้อน|Let's get some water.
+🧊cold โคลด์ เย็น|My hands are cold.|มือของฉันเย็น|Here are your gloves.
+☔rain เรน ฝน|I can hear the rain.|ฉันได้ยินเสียงฝน|So can I.
+🏠inside อินไซด์ ข้างใน|Let's go inside.|เข้าไปข้างในกันเถอะ|Good idea.
+🚶walk วอค เดิน|Let's walk to school.|เดินไปโรงเรียนกันเถอะ|OK!
+🏫school สกูล โรงเรียน|I like my school.|ฉันชอบโรงเรียนของฉัน|Me too!
+🚌bus บัส รถโดยสาร|Here comes the bus.|รถโดยสารมาแล้ว|Let's get on.
+🚏at แอท ที่|Meet me at the gate.|มาเจอฉันที่ประตูนะ|See you there.
+⏳wait เวท รอ|Wait for me, please.|รอฉันด้วย|All right.
+🧸toy ทอย ของเล่น|Is this your toy?|นี่คือของเล่นของเธอไหม|Yes, thanks!
+🎲play เพลย์ เล่น|Can I play too?|ฉันเล่นด้วยได้ไหม|Of course!
+👥they เดย์ พวกเขา|They are my friends.|พวกเขาเป็นเพื่อนของฉัน|Let's say hello.
+🫶together ทูเก็ธเธอะ ด้วยกัน|Let's work together.|มาทำงานด้วยกันเถอะ|Great idea.
+😔Im_sorry ไอม์ซอรี ฉันขอโทษ|I'm sorry I'm late.|ขอโทษที่มาสาย|That's OK.
+🛏️bed เบด เตียง|It's time for bed.|ได้เวลาเข้านอนแล้ว|Good night!
+🥱tired ไทเอิด เหนื่อย|I'm a bit tired.|ฉันเหนื่อยนิดหน่อย|Have a rest.
+😴sleep สลีพ นอนหลับ|I want to sleep.|ฉันอยากนอน|Sleep well.
+🌙sometimes ซัมไทม์ซ บางครั้ง|I sometimes read at night.|บางครั้งฉันอ่านหนังสือตอนกลางคืน|What do you read?
+📱before บิฟอ ก่อน|I read before bed.|ฉันอ่านหนังสือก่อนนอน|Me too!
+🍎apple แอพเพิล แอปเปิล|Would you like an apple?|เอาแอปเปิลไหม|Yes, please.
+🍯sweet สวีท หวาน|This mango is sweet.|มะม่วงลูกนี้หวาน|Can I try it?
+🧃drink ดริงก์ ดื่ม|I drink water every day.|ฉันดื่มน้ำทุกวัน|So do I.
+🍋fruit ฟรูท ผลไม้|What's your favourite fruit?|เธอชอบผลไม้อะไรที่สุด|I love apples.
+🧺between บิทวีน ระหว่าง|Sit between us.|นั่งระหว่างเราสองคนสิ|Thanks!
+🦁brave เบรฟ กล้าหาญ|You are brave.|เธอกล้าหาญ|Thank you.
+💪try ทราย ลอง|Can I try?|ฉันขอลองได้ไหม|Go ahead!
+🔁again อะเกน อีกครั้ง|Say it again, please.|ช่วยพูดอีกครั้ง|Of course.
+🎮game เกม เกม|I love this game.|ฉันชอบเกมนี้มาก|Me too!
+💡so โซ ดังนั้น|It's dark, so let's go home.|มืดแล้ว เรากลับบ้านกันเถอะ|OK.
+🗣️speak สปีค พูด|Can you speak English?|เธอพูดภาษาอังกฤษได้ไหม|Yes, a little.
+💬word เวิด คำศัพท์|What's this word?|คำนี้คือคำว่าอะไร|It's a new word.
+🙋‍♀️I ไอ ฉัน|I can do it!|ฉันทำได้|Yes, you can!
+❔ask อาสก์ ถาม|Can I ask a question?|ฉันขอถามได้ไหม|Of course.
+👋See_you ซียู แล้วเจอกัน|See you tomorrow!|พรุ่งนี้เจอกันนะ|Bye!
+🎁gift กิฟต์ ของขวัญ|This gift is for you.|ของขวัญชิ้นนี้ให้เธอ|Thank you!
+😁smile สไมล์ รอยยิ้ม|I like your smile.|ฉันชอบรอยยิ้มของเธอ|Thanks!
+🎉party พาที งานเลี้ยง|Come to my party!|มางานเลี้ยงของฉันสิ|I'd love to!
+🌟proud พราวด์ ภูมิใจ|I'm proud of you.|ฉันภูมิใจในตัวเธอ|Thanks!
+🎓learn เลิน เรียนรู้|Let's learn a new word!|มาเรียนคำใหม่กันเถอะ|I'm ready!
+`.trim().split('\n'),types='vanrp vaicj vanrp vance vnvrp vnvrj nacvn vnvpe vnaic vnarj vnvri naapv naanr vnnpv nvire navrp navnp avrnc vnive nnn av'.replaceAll(' ','')
+const names={v:'Verb · กริยา',a:'Adjective · คุณศัพท์',n:'Noun · นาม',i:'Pronoun · สรรพนาม',p:'Preposition · บุพบท',j:'Interjection · อุทาน',c:'Conjunction · สันธาน',r:'Adverb · กริยาวิเศษณ์',e:'Expression · สำนวน'}
+const words=raw.map((l,i)=>{let [a,s,t,b]=l.split('|'),[icon,w,r,...m]=a.replace(/([A-Za-z!]+(?:_[a-z]+)*) /,' $1 ').split(' ');return {icon,w:w.replace('Im_',"I'm_").replaceAll('_',' '),r,m:m.join(' '),s,t,b,k:types[i]}})
+const $=id=>document.getElementById(id),params=new URLSearchParams(location.search),dateOK=x=>/^20\d\d-\d\d-\d\d$/.test(x)&&isFinite(Date.parse(x)),start=dateOK(params.get('start'))?params.get('start'):'2026-12-14',off=(params.get('off')??'2026-12-31,2027-01-01,2027-02-22').split(',').filter(dateOK)
+let today=new Date(Date.now()+7*3600000).toISOString().slice(0,10),dates=[]
+for(let d=new Date(start);dates.length<100;d.setUTCDate(d.getUTCDate()+1)){let x=d.toISOString().slice(0,10);if(d.getUTCDay()%6&&!off.includes(x))dates.push(x)}
+let count=dates.filter(x=>x<=today).length,day=Math.max(0,count-1),i=day,step=0,P={},temp=false,rec,url,epoch=0,week=Math.floor(day/5),q=0,score=0,round=[],reading=true
+const key='owl100:'+start
+try{P=JSON.parse(localStorage.getItem(key)||'{}')}catch{temp=true}
+function save(){try{localStorage.setItem(key,JSON.stringify(P))}catch{temp=true}bar()}
+const points=[5,10,15,10,10],done=k=>(P[k]||0)==31,total=()=>words.filter((_,k)=>done(k)).length
+function bar(){$('stars').innerText='⭐ '+words.reduce((s,_,k)=>s+points.reduce((n,p,j)=>n+((P[k]||0)&1<<j?p:0),0),0)+(temp?' ⚠️':'')}
+function stop(){epoch++;window.speechSynthesis?.cancel();if(rec){if(rec.state=='recording')rec.stop();rec.stream.getTracks().forEach(t=>t.stop());rec=null}if(url)URL.revokeObjectURL(url)}
+function btn(t,f,c=''){return '<button class="'+c+'" onclick="'+f+'">'+t+'</button>'}
+function view(n,h){stop();bar();$('nav').innerHTML=['วันนี้','คลังคำ','เกม','รางวัล','ปฏิทิน'].map((s,k)=>btn(s,'go('+k+')',k==n?'on':'')).join('');$('app').innerHTML='<section>'+h+'</section>'+(temp?'บันทึกได้ชั่วคราวในหน้านี้เท่านั้น':'');scrollTo(0,0)}
+function go(n){[()=>lesson(day),library,game,rewards,calendar][n]()}
+function say(field,rate=0.85){if(!window.speechSynthesis)return alert('เครื่องนี้ไม่มีเสียงอ่าน ให้ฝึกพูดกับเพื่อน');speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(words[i][field]);u.lang='en-GB';u.rate=rate;let v=speechSynthesis.getVoices().find(v=>v.lang.replace('_','-')=='en-GB');if(v)u.voice=v;u.onerror=e=>{if(!['interrupted','canceled'].includes(e.error))alert('เปิดเสียงภาษาอังกฤษในเครื่อง หรือฝึกกับเพื่อน')};speechSynthesis.speak(u)}
+function sound(f){return btn('🔊 Listen',"say('"+f+"')")+btn('🐢 Slow',"say('"+f+"',.58)")}
+async function record(){if(rec?.state=='recording'){rec.stop();return}let e=epoch,stream,m=$('mic');m.disabled=true;try{window.speechSynthesis?.cancel();stream=await navigator.mediaDevices.getUserMedia({audio:true});if(epoch!=e){stream.getTracks().forEach(t=>t.stop());return}let a=rec=new MediaRecorder(stream),parts=[];a.ondataavailable=x=>parts.push(x.data);a.onstop=()=>{stream.getTracks().forEach(t=>t.stop());if(epoch!=e)return;if(url)URL.revokeObjectURL(url);$('voice').src=url=URL.createObjectURL(new Blob(parts,{type:a.mimeType}));$('voice').hidden=false;m.innerText='🎙 Record again';rec=null};a.start();m.innerText='⏹ Stop';setTimeout(()=>{if(a.state=='recording')a.stop()},15000)}catch{stream?.getTracks().forEach(t=>t.stop());m.innerText='ลองอีกครั้ง';alert('เปิดผ่าน HTTPS และอนุญาตไมค์ หรือพูดตามแล้วกดผ่านได้เลย')}finally{m.disabled=false}}
+function lesson(k,j=0){i=k;step=j;let x=words[i],f=j<2?'w':'s';if(j==4)return quiz(false)
+view(0,'<div class=row>'+btn('‹','lesson('+(i+99)%100+')')+'<b>DAY '+(i+1)+' / 100 · '+dates[i]+'</b>'+btn('›','lesson('+(i+1)%100+')')+'</div>'+(i==day&&!dates.includes(today)?'<p class=tag>'+(count?'วันทบทวน':'ตัวอย่างก่อนเปิดเรียน')+'</p>':'')+'<progress max=5 value='+j+'></progress><small>'+(j+1)+' / 5 · '+['Look & Listen','Listen & Repeat','Speak a Sentence',"Let’s Talk"][j]+'</small><div class=scene>'+x.icon+'</div><span class=tag>'+names[x.k]+'</span><h1>'+x.w+'</h1><p>'+(reading?x.r+' · ':'')+x.m+'</p>'+(j==0?'<label><input style="width:auto" type=checkbox '+(reading?'checked':'')+' onchange="reading=this.checked;lesson(i)"> แสดงคำอ่านโดยประมาณ</label><br>':'')+(j>=2?'<div class=line><h2>'+x.s+'</h2>'+x.t+'</div>':'')+sound(f)+(j==3?'<div class=line>🦉 '+x.b+' '+btn('🔊',"say(\'b\')")+'</div><small>พูดประโยคแรก แล้วฟังเพื่อนตอบ จากนั้นสลับบทกัน</small>':'')+(j?'<p><button class=gold id=mic onclick="record()">🎙 Record</button></p><audio id=voice controls hidden></audio><small>อัดได้ 15 วินาที หรือฝึกพูดเองโดยไม่ใช้ไมค์</small>':'')+btn((j?'พูดแล้ว':'เรียนแล้ว')+' · Next →','advance()','go')+(j?btn('ย้อนกลับ','lesson(i,step-1)'):''))}
+function advance(){P[i]=(P[i]||0)|1<<step;save();if(step<4)return lesson(i,step+1);view(0,'<h1>🎉 Well done!</h1><h2>'+words[i].w+'</h2>⭐ 50 / 50 · ฝึกครบ '+total()+' วัน'+btn('ทบทวนอีกครั้ง','lesson(i)','go')+btn('ดูรางวัล','rewards()'))}
+function shuffle(a){for(let k=a.length-1;k;k--){let b=Math.floor(Math.random()*(k+1));[a[k],a[b]]=[a[b],a[k]]}return a}
+function quiz(g){let k=g?round[q]:i,x=words[k],opts=shuffle([k,...shuffle(words.map((_,n)=>n).filter(n=>n!=k&&(g?Math.floor(n/5)==week:true))).slice(0,2)]);view(g?2:0,'<small>'+(g?'Week '+(week+1)+' · '+(q+1)+'/5':'5 / 5 · Quick Quiz')+'</small><h2>Choose the meaning</h2><h1>'+x.w+'</h1><div id=choices>'+opts.map(n=>btn(words[n].m,'answer('+g+','+(n==k)+')','go')).join('')+'</div><p id=msg></p>')}
+function answer(g,ok){if(!g&&!ok){$('msg').innerText='Try again! ลองอีกครั้ง';return}if(!g)return advance();score+=Number(ok);$('choices').innerHTML=(ok?'✅ Great!':'คำตอบคือ '+words[round[q]].m)+btn('Next →','nextQ()','go')}
+function nextQ(){if(++q<5)return quiz(true);P['w'+week]=Math.max(P['w'+week]||0,score);save();view(2,'<h1>🏅 '+score+' / 5</h1>'+btn('เลือกเกม','game()','go'))}
+function game(){view(2,'<h2>Weekly Challenge</h2>เลือกชุดละ 5 คำ<br>'+Array.from({length:20},(_,k)=>btn('Week '+(k+1)+' · '+(P['w'+k]??'–')+'/5','week='+k+';round=shuffle([0,1,2,3,4].map(n=>week*5+n));score=q=0;quiz(true)')).join(''))}
+function library(){view(1,'<h2>My Dictionary</h2><input id=search placeholder="ค้นหาคำศัพท์ / ความหมาย" oninput="filterList()"><select id=kind onchange="filterList()"><option value="">ทุกชนิดคำ</option>'+Object.entries(names).map(([k,v])=>'<option value='+k+'>'+v+'</option>').join('')+'</select><div id=list></div>');filterList()}
+function filterList(){$('list').innerHTML=words.map((x,k)=>(!$('kind').value||$('kind').value==x.k)&&(x.w+x.m).toLowerCase().includes($('search').value.toLowerCase())?btn((done(k)?'✅ ':'')+(k+1)+' '+x.icon+' '+x.w+' · '+x.m,'lesson('+k+')'):'').join('')}
+function rewards(){let n=total();view(3,'<h2>My Progress</h2><progress max=100 value='+n+'></progress>'+n+' / 100 วัน<p>'+[1,5,20,50,100].map((a,k)=>(n>=a?['🐣','🔥','🎤','🌟','🏆'][k]:'🔒')+a).join('　')+'</p><small>ดาวจากการทำกิจกรรม ไม่ใช่คะแนนออกเสียง<br>เก็บผลในเบราว์เซอร์นี้ ใช้เครื่องเดิมเพื่อฝึกต่อ</small>'+(n==100?'<input placeholder="ชื่อบนเกียรติบัตร" oninput="$(\'who\').textContent=this.value"><div id=cert>🏆<h2>Certificate of Achievement</h2>This certifies that<h1 id=who></h1>has completed the 100 Days English Challenge.<p>One Day, One Word</p>Sumsaowitthaya School</div>'+btn('พิมพ์ / บันทึก PDF','print()','go'):'<p>เกียรติบัตรจะเปิดเมื่อครบ 100 วัน</p>'))}
+function calendar(){view(4,'<h2>ปฏิทินสำหรับครู</h2>วันเริ่มเรียน<input id=first type=date min=2000-01-01 max=2099-12-31 value="'+start+'">วันหยุดเพิ่มเติม (ปี ค.ศ. เดือน วัน)<textarea id=skip rows=4>'+off.join('\n')+'</textarea><small>ใส่วันละบรรทัด เช่น 2027-01-01 ระบบข้ามเสาร์–อาทิตย์ให้แล้ว<br>วันสุดท้ายตามลิงก์ปัจจุบัน '+dates[99]+'</small>'+btn('ใช้ปฏิทินและสร้างลิงก์','configure()','go')+'<p>แชร์ลิงก์นี้ให้นักเรียนทุกคน</p><textarea readonly id=link onclick="this.select()"></textarea><small>เปลี่ยนวันเริ่มจะใช้ชุดคะแนนใหม่ ลิงก์เดิมยังใช้ปฏิทินเดิม</small><details><summary>ดูทั้ง 100 วัน</summary>'+dates.map((d,k)=>'<p>'+d+' · '+words[k].w+'</p>').join('')+'</details>');$('link').value=location.href}
+function configure(){let s=$('first').value,a=$('skip').value.split(/[\s,]+/).filter(Boolean);if(!dateOK(s)||!a.every(x=>dateOK(x)&&new Date(x).toISOString().startsWith(x)))return alert('ตรวจวันที่อีกครั้ง');location.search=new URLSearchParams({start:s,off:a.join(','),calendar:1})}
+if(params.has('calendar')){params.delete('calendar');history.replaceState(null,'','?'+params);calendar()}else lesson(day)
+if(params.has('calendar')){let u=new URL(location.href);u.searchParams.delete('calendar');$('link').value=u.href}
+</script></html>
